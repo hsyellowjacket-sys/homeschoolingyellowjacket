@@ -258,6 +258,274 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+
+
+  /* ===== Desain modern (lapisan tunggal) ===== */
+  :root {
+    --navy: #0a1f44;
+    --blue: #1d64f2;
+    --yellow: #ffc60a;
+    --yellow-soft: #fff7d6;
+  }
+  @keyframes meshShift {
+    0%   { background-position: 0% 50%, 100% 50%, 50% 0%; }
+    50%  { background-position: 100% 50%, 0% 50%, 50% 100%; }
+    100% { background-position: 0% 50%, 100% 50%, 50% 0%; }
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(255,198,10,0)); }
+    50%      { filter: drop-shadow(0 0 18px rgba(255,198,10,0.55)); }
+  }
+  @keyframes sweep { to { left: 125%; } }
+  @keyframes arrowNudge {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(6px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0) scale(1); }
+    30%      { transform: rotate(-10deg) scale(1.1); }
+    60%      { transform: rotate(8deg) scale(1.1); }
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  /* latar mesh gradasi yang bergerak pelan */
+  @media (prefers-color-scheme: light) {
+    body {
+      background:
+        radial-gradient(40% 50% at 80% 10%, rgba(255,198,10,0.38), transparent 70%),
+        radial-gradient(45% 55% at 10% 80%, rgba(29,100,242,0.25), transparent 70%),
+        radial-gradient(35% 40% at 50% 100%, rgba(255,198,10,0.22), transparent 70%),
+        linear-gradient(160deg, #fffdf4 0%, #eef4ff 100%);
+      background-size: 150% 150%, 150% 150%, 150% 150%, 100% 100%;
+      animation: meshShift 22s ease-in-out infinite;
+    }
+    /* kartu kaca */
+    .btn {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-left: 5px solid var(--yellow);
+      box-shadow: 0 10px 28px rgba(10,31,68,0.1);
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 18px 36px rgba(29,100,242,0.18);
+    }
+  }
+
+  /* animasi masuk bertahap */
+  .btn, .soc { animation: popIn .6s cubic-bezier(.2,.8,.2,1) both; }
+  .btn:nth-child(1) { animation-delay: .05s; }
+  .btn:nth-child(2) { animation-delay: .12s; }
+  .btn:nth-child(3) { animation-delay: .19s; }
+  .btn:nth-child(4) { animation-delay: .26s; }
+  .btn:nth-child(5) { animation-delay: .33s; }
+  .btn:nth-child(6) { animation-delay: .40s; }
+  .soc:nth-child(1) { animation-delay: .5s; }
+  .soc:nth-child(2) { animation-delay: .56s; }
+  .soc:nth-child(3) { animation-delay: .62s; }
+  .soc:nth-child(4) { animation-delay: .68s; }
+
+  .btn { position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .3s ease; }
+  .btn:hover { transform: translateY(-3px); }
+  .btn:active { transform: scale(0.98); }
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  .btn:hover::after { animation: sweep .8s ease; }
+  .btn:hover .icon { animation: wiggle .6s ease; }
+  .btn:hover .arrow { animation: arrowNudge .9s ease-in-out infinite; }
+
+  /* logo: melayang dan bercahaya */
+  .logo-wrap { animation: floatY 5s ease-in-out infinite; }
+  .logo-wrap img { animation: glowPulse 4s ease-in-out infinite; }
+
+  /* judul: kilau emas */
+  .hero-text span {
+    background: linear-gradient(90deg, #ffffff 0%, #ffe066 45%, #ffffff 55%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+  @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+  .soc { transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .soc:hover { transform: translateY(-5px) scale(1.12); }
+  footer strong { display: inline-block; animation: floatY 3s ease-in-out infinite; }
+
+  /* ===== Efek warna HSYJ (diambil dari logo) ===== */
+  :root {
+    --navy: #042c6b;
+    --blue: #0068e0;
+    --yellow: #f8c800;
+    --yellow-soft: #fff8d0;
+  }
+  @keyframes brandStripe {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  @keyframes brandGlow {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(0,104,224,0)); }
+    50%      { filter: drop-shadow(0 0 16px rgba(248,200,0,0.7)) drop-shadow(0 0 22px rgba(0,104,224,0.35)); }
+  }
+  /* garis gradasi kuning-biru di bagian atas halaman */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    z-index: 50;
+    background: linear-gradient(90deg, #f8c800, #0068e0, #f8c800, #0068e0);
+    background-size: 200% 100%;
+    animation: brandStripe 4s linear infinite;
+    pointer-events: none;
+  }
+  .logo-wrap img { animation: brandGlow 4s ease-in-out infinite; }
+  @media (prefers-color-scheme: light) {
+    body {
+      background:
+        radial-gradient(40% 50% at 85% 8%, rgba(248,200,0,0.42), transparent 70%),
+        radial-gradient(45% 55% at 8% 85%, rgba(0,104,224,0.22), transparent 70%),
+        radial-gradient(35% 40% at 50% 100%, rgba(248,200,0,0.2), transparent 70%),
+        linear-gradient(160deg, #fffbe6 0%, #eaf3ff 100%);
+    }
+    .btn:hover {
+      background: linear-gradient(120deg, rgba(255,250,220,0.95), rgba(225,240,255,0.95));
+      box-shadow: 0 18px 36px rgba(0,104,224,0.22), 0 0 0 2px rgba(248,200,0,0.45);
+    }
+  }
+  .btn:hover .label strong { color: var(--blue); }
+  .btn:hover .label small { color: var(--navy); }
+  .btn:active { box-shadow: 0 6px 14px rgba(0,104,224,0.2); }
+  .hero-text span { text-shadow: 0 2px 14px rgba(4,44,107,0.35); }
+
+  /* ===== Efek WOW ===== */
+  /* bingkai tombol berputar kuning-biru */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(from var(--ang, 0deg), #f8c800, #0068e0, #f8c800);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+    animation: spinBorder 3s linear infinite;
+  }
+  .btn:hover::before { opacity: 1; }
+  @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes spinBorder { to { --ang: 360deg; } }
+
+  /* kilau bintang melayang di latar */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(248,200,0,0.9) 1.5px, transparent 2.5px),
+      radial-gradient(circle, rgba(0,104,224,0.6) 1.5px, transparent 2.5px),
+      radial-gradient(circle, rgba(248,200,0,0.7) 1px, transparent 2px);
+    background-size: 110px 140px, 170px 190px, 70px 90px;
+    animation: sparkDrift 26s linear infinite;
+    opacity: .8;
+  }
+  @keyframes sparkDrift {
+    to { background-position: 220px -300px, -200px 260px, 140px 120px; }
+  }
+  .page { position: relative; z-index: 1; }
+  .confetti-piece {
+    position: fixed;
+    width: 9px; height: 14px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* ===== Animasi halus & palet aksen ===== */
+  :root {
+    --sky: #5ec8ff;
+    --sun: #ffb300;
+    --deep: #0a3d91;
+    --cream: #fffbe6;
+  }
+  /* latar dibuat statis agar tidak membebani render */
+  @media (prefers-color-scheme: light) {
+    body {
+      animation: none;
+      background:
+        radial-gradient(40% 50% at 85% 8%, rgba(248,200,0,0.42), transparent 70%),
+        radial-gradient(45% 55% at 8% 85%, rgba(0,104,224,0.2), transparent 70%),
+        radial-gradient(40% 45% at 92% 92%, rgba(94,200,255,0.22), transparent 70%),
+        linear-gradient(160deg, var(--cream) 0%, #eaf3ff 100%);
+    }
+    .btn:hover {
+      background: linear-gradient(120deg, rgba(255,250,220,0.97), rgba(214,236,255,0.97));
+      box-shadow: 0 18px 36px rgba(0,104,224,0.22), 0 0 0 2px rgba(255,179,0,0.5);
+    }
+  }
+  /* bintang: animasi transform (GPU) bukan background-position */
+  body::after {
+    inset: -60px;
+    background-size: 110px 140px, 170px 190px, 70px 90px;
+    animation: sparkFloat 9s ease-in-out infinite alternate;
+    will-change: transform;
+    opacity: .7;
+  }
+  @keyframes sparkFloat {
+    from { transform: translate3d(0,0,0); }
+    to   { transform: translate3d(0,-40px,0); }
+  }
+  /* garis atas tetap ringan */
+  body::before { will-change: background-position; }
+  .btn, .soc, .logo-wrap, .logo-wrap img { will-change: transform; }
+  .btn {
+    transition: transform .45s cubic-bezier(.22,.8,.25,1),
+                box-shadow .45s ease,
+                background .45s ease;
+  }
+  .soc { transition: transform .45s cubic-bezier(.34,1.4,.64,1); }
+  .btn:hover::before { transition: opacity .4s ease; }
+  .btn::after { transition: left .9s cubic-bezier(.22,.8,.25,1); }
+  .btn:hover::after { animation: none; left: 125%; }
+  .confetti-piece { will-change: transform, opacity; }
+
+  /* ===== Logo 3D halus ===== */
+  .logo-wrap {
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.22,.8,.25,1);
+  }
+  .logo-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,0.7), transparent 45%);
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    transition: background .2s ease;
+  }
 </style>
 </head>
 <body>
@@ -303,9 +571,9 @@
     </nav>
 
     <nav class="social" aria-label="Media sosial">
-      <a class="soc" href="https://www.instagram.com/homeschoolingyellowjacket?jplx=MWszMWFweDR0bm1oYw==" target="_blank" rel="noopener"><span class="sicon"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset="0.25" stop-color="#fa7e1e"/><stop offset="0.5" stop-color="#d62976"/><stop offset="0.75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igG)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.2" cy="7.8" r="1" fill="#fff"/></svg></span><span>Instagram</span></a>
+      <a class="soc" href="https://www.instagram.com/homeschoolingyellowjacket/" target="_blank" rel="noopener"><span class="sicon"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset="0.25" stop-color="#fa7e1e"/><stop offset="0.5" stop-color="#d62976"/><stop offset="0.75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igG)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.2" cy="7.8" r="1" fill="#fff"/></svg></span><span>Instagram</span></a>
       <a class="soc" href="https://www.facebook.com/share/19qsHUeQrJ/" target="_blank" rel="noopener"><span class="sicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.4 22v-7.6h2.6l.4-3h-3V9.5c0-.9.3-1.5 1.5-1.5H16.5V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V22z"/></svg></span><span>Facebook</span></a>
-      <a class="soc" href="https://www.tiktok.com/@hmeschoolingyellowjacket?_r=1&_t=ZS-9CKpVD4Ubi8" target="_blank" rel="noopener"><span class="sicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000"/><path fill="#25F4EE" d="M10.5 7.2h2.2c.2 1.8 1.3 3 3.2 3.2v2.2c-1.2 0-2.3-.4-3.2-1v4.2c0 2.3-1.8 4.1-4.1 4.1S4.5 17.9 4.5 15.6s1.8-4.1 4.1-4.1c.2 0 .4 0 .6.1v2.3c-.2-.1-.4-.1-.6-.1-1.1 0-1.9.9-1.9 1.9s.9 1.9 1.9 1.9 1.9-.9 1.9-1.9z" transform="translate(-0.8,-0.8)"/><path fill="#FE2C55" d="M10.5 7.2h2.2c.2 1.8 1.3 3 3.2 3.2v2.2c-1.2 0-2.3-.4-3.2-1v4.2c0 2.3-1.8 4.1-4.1 4.1S4.5 17.9 4.5 15.6s1.8-4.1 4.1-4.1c.2 0 .4 0 .6.1v2.3c-.2-.1-.4-.1-.6-.1-1.1 0-1.9.9-1.9 1.9s.9 1.9 1.9 1.9 1.9-.9 1.9-1.9z" transform="translate(0.8,0.8)"/><path fill="#fff" d="M10.5 7.2h2.2c.2 1.8 1.3 3 3.2 3.2v2.2c-1.2 0-2.3-.4-3.2-1v4.2c0 2.3-1.8 4.1-4.1 4.1S4.5 17.9 4.5 15.6s1.8-4.1 4.1-4.1c.2 0 .4 0 .6.1v2.3c-.2-.1-.4-.1-.6-.1-1.1 0-1.9.9-1.9 1.9s.9 1.9 1.9 1.9 1.9-.9 1.9-1.9z"/></svg></span><span>TikTok</span></a>
+      <a class="soc" href="https://www.tiktok.com/@hsyellowjacket" target="_blank" rel="noopener"><span class="sicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000"/><path fill="#25F4EE" d="M10.5 7.2h2.2c.2 1.8 1.3 3 3.2 3.2v2.2c-1.2 0-2.3-.4-3.2-1v4.2c0 2.3-1.8 4.1-4.1 4.1S4.5 17.9 4.5 15.6s1.8-4.1 4.1-4.1c.2 0 .4 0 .6.1v2.3c-.2-.1-.4-.1-.6-.1-1.1 0-1.9.9-1.9 1.9s.9 1.9 1.9 1.9 1.9-.9 1.9-1.9z" transform="translate(-0.8,-0.8)"/><path fill="#FE2C55" d="M10.5 7.2h2.2c.2 1.8 1.3 3 3.2 3.2v2.2c-1.2 0-2.3-.4-3.2-1v4.2c0 2.3-1.8 4.1-4.1 4.1S4.5 17.9 4.5 15.6s1.8-4.1 4.1-4.1c.2 0 .4 0 .6.1v2.3c-.2-.1-.4-.1-.6-.1-1.1 0-1.9.9-1.9 1.9s.9 1.9 1.9 1.9 1.9-.9 1.9-1.9z" transform="translate(0.8,0.8)"/><path fill="#fff" d="M10.5 7.2h2.2c.2 1.8 1.3 3 3.2 3.2v2.2c-1.2 0-2.3-.4-3.2-1v4.2c0 2.3-1.8 4.1-4.1 4.1S4.5 17.9 4.5 15.6s1.8-4.1 4.1-4.1c.2 0 .4 0 .6.1v2.3c-.2-.1-.4-.1-.6-.1-1.1 0-1.9.9-1.9 1.9s.9 1.9 1.9 1.9 1.9-.9 1.9-1.9z"/></svg></span><span>TikTok</span></a>
       <a class="soc" href="https://www.threads.com/@homeschoolingyellowjacket" target="_blank" rel="noopener"><span class="sicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000"/><path fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" d="M16.5 10.4c-.6-2.6-2.3-3.9-4.8-3.9-3.1 0-5 2-5 5.5s1.9 5.5 5 5.5c2.6 0 4.2-1.5 4.2-3.6 0-1.9-1.3-3-3.4-3-1.3 0-2.2.5-2.6 1.4"/></svg></span><span>Threads</span></a>
     </nav>
 
@@ -313,5 +581,56 @@
       <strong>Yellow Jaket</strong> · The School for Future Leaders
     </footer>
   </main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var colors = ['#f8c800', '#0068e0', '#ffb300', '#5ec8ff', '#fff3a6', '#0a3d91'];
+  var logo = document.querySelector('.logo-wrap');
+  if (!logo || reduce) return;
+  logo.style.cursor = 'pointer';
+  logo.addEventListener('click', function (e) {
+    var x = e.clientX, y = e.clientY;
+    for (var i = 0; i < 36; i++) {
+      var el = document.createElement('span');
+      el.className = 'confetti-piece';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.background = colors[i % colors.length];
+      document.body.appendChild(el);
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 80 + Math.random() * 140;
+      var dx = Math.cos(angle) * dist;
+      var dy = Math.sin(angle) * dist - 60;
+      var rot = (Math.random() * 720 - 360) + 'deg';
+      el.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px,' + (dy + 200) + 'px) rotate(' + rot + ')', opacity: 0 }
+      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' })
+        .onfinish = (function (node) { return function () { node.remove(); }; })(el);
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.querySelector('.logo-wrap');
+  if (!wrap) return;
+  function tilt(e) {
+    var r = wrap.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width;
+    var py = (e.clientY - r.top) / r.height;
+    wrap.style.transform = 'perspective(600px) rotateX(' + ((0.5 - py) * 14) + 'deg) rotateY(' + ((px - 0.5) * 14) + 'deg) scale(1.03)';
+    wrap.style.setProperty('--mx', (px * 100) + '%');
+    wrap.style.setProperty('--my', (py * 100) + '%');
+  }
+  function reset() { wrap.style.transform = ''; }
+  wrap.addEventListener('pointermove', tilt);
+  wrap.addEventListener('pointerleave', reset);
+  wrap.addEventListener('pointerup', reset);
+})();
+</script>
 </body>
 </html>
